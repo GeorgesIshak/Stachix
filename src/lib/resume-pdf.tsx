@@ -12,7 +12,7 @@ import {
   renderToBuffer,
   Font,
 } from "@react-pdf/renderer";
-import { RESUME, type ResumeData, type ResumeEntry, type ResumeLang } from "@/data/resume";
+import { RESUME, type ResumeData, type ResumeEntry, type ResumeLang, type ResumeVariant } from "@/data/resume";
 
 const ACCENT = "#88a8cf";
 
@@ -225,8 +225,8 @@ function ResumeDocument({ data, photoSrc }: { data: ResumeData; photoSrc: string
 }
 
 /** Renders the CV to a PDF buffer. The photo is read from /public on disk (no network request). */
-export async function renderResumePdf(lang: ResumeLang) {
-  const data = RESUME[lang];
+export async function renderResumePdf(lang: ResumeLang, variant: ResumeVariant = "fullstack") {
+  const data = RESUME[variant][lang];
   const photo = await readFile(path.join(process.cwd(), "public", data.profileImage));
   const photoSrc = `data:image/jpeg;base64,${photo.toString("base64")}`;
   return renderToBuffer(<ResumeDocument data={data} photoSrc={photoSrc} />);

@@ -1,10 +1,12 @@
 // data/resume.ts
 //
 // Single source of truth for the CV.
-// Edit the text here, push, and /cv?lang=en and /cv?lang=de update automatically.
+// Edit the text here, push, and /cv?lang=en|de (full-stack) and /cv?lang=en|de&v=wordpress update automatically.
 // Preview locally at http://localhost:3000/resume
 
 export type ResumeLang = "en" | "de";
+/** fullstack = default CV; wordpress = same facts, reordered for WordPress / WooCommerce jobs. */
+export type ResumeVariant = "fullstack" | "wordpress";
 
 export interface ResumeEntry {
   date: string;
@@ -49,6 +51,73 @@ const shared = {
   github: "github.com/GeorgesIshak",
 };
 
+// Klev: same job, told two ways (full-stack CV leads with Laravel/React, WordPress CV with the 80+ sites).
+const enKlev: Record<ResumeVariant, ResumeEntry> = {
+  fullstack: {
+    date: "03/2023 – 09/2025",
+    title: "Full-Stack & WordPress Developer",
+    company: "Klev",
+    location: "Dbayeh, Lebanon",
+    subtitle: "Full-stack web applications and custom WordPress / e-commerce projects for international clients.",
+    stack: "Tech stack: Laravel, PHP, React, JavaScript, REST APIs, MySQL, Vercel, WordPress, WooCommerce, ACF",
+    bullets: [
+      "Built full-stack web applications with Laravel (PHP) back ends and React front ends, deployed on Vercel.",
+      "Developed REST APIs in Laravel and connected them to React interfaces.",
+      "Delivered 80+ WordPress and WooCommerce websites end-to-end, including custom themes and plugins in PHP and JavaScript.",
+      "Worked directly with international clients to translate complex requirements into technical solutions.",
+      "Improved website performance and SEO, with measurable gains in Core Web Vitals and load times.",
+    ],
+  },
+  wordpress: {
+    date: "03/2023 – 09/2025",
+    title: "WordPress & Full-Stack Developer",
+    company: "Klev",
+    location: "Dbayeh, Lebanon",
+    subtitle: "Custom WordPress development, client delivery, and e-commerce implementation.",
+    stack: "Tech stack: WordPress, PHP, JavaScript, WooCommerce, ACF, Elementor, REST APIs, Shopify, Laravel, React",
+    bullets: [
+      "Delivered 80+ WordPress websites end-to-end, from local setup to custom themes and reusable PHP components.",
+      "Built custom plugins and widgets in PHP and JavaScript to support specific business logic.",
+      "Worked directly with international clients to translate complex requirements into technical solutions.",
+      "Improved website performance and SEO, with measurable gains in Core Web Vitals and load times.",
+      "Also built full-stack web applications with Laravel back ends and React front ends, deployed on Vercel.",
+    ],
+  },
+};
+
+const deKlev: Record<ResumeVariant, ResumeEntry> = {
+  fullstack: {
+    date: "03/2023 – 09/2025",
+    title: "Full-Stack- & WordPress-Entwickler",
+    company: "Klev",
+    location: "Dbayeh, Libanon",
+    subtitle: "Full-Stack-Webanwendungen sowie individuelle WordPress- und E-Commerce-Projekte für internationale Kunden.",
+    stack: "Technologien: Laravel, PHP, React, JavaScript, REST APIs, MySQL, Vercel, WordPress, WooCommerce, ACF",
+    bullets: [
+      "Entwicklung von Full-Stack-Webanwendungen mit Laravel-Backend (PHP) und React-Frontend, Deployment auf Vercel.",
+      "Entwicklung von REST-APIs in Laravel und Anbindung an React-Oberflächen.",
+      "Umsetzung von über 80 WordPress- und WooCommerce-Websites inklusive eigener Themes und Plugins in PHP und JavaScript.",
+      "Enge Zusammenarbeit mit internationalen Kunden zur Umsetzung komplexer Geschäftsanforderungen.",
+      "Optimierung von Performance und SEO mit messbaren Verbesserungen der Core Web Vitals und Ladezeiten.",
+    ],
+  },
+  wordpress: {
+    date: "03/2023 – 09/2025",
+    title: "WordPress- & Full-Stack-Entwickler",
+    company: "Klev",
+    location: "Dbayeh, Libanon",
+    subtitle: "Entwicklung individueller WordPress-Lösungen sowie Umsetzung von E-Commerce-Projekten.",
+    stack: "Technologien: WordPress, PHP, JavaScript, WooCommerce, ACF, Elementor, REST APIs, Shopify, Laravel, React",
+    bullets: [
+      "Umsetzung von über 80 WordPress-Websites – von der lokalen Entwicklungsumgebung bis zum produktiven Einsatz.",
+      "Entwicklung individueller Plugins und Widgets mit PHP und JavaScript für spezifische Unternehmensanforderungen.",
+      "Enge Zusammenarbeit mit internationalen Kunden zur Umsetzung komplexer Geschäftsanforderungen.",
+      "Optimierung von Performance und SEO mit messbaren Verbesserungen der Core Web Vitals und Ladezeiten.",
+      "Zusätzlich Entwicklung von Full-Stack-Webanwendungen mit Laravel-Backend und React-Frontend, Deployment auf Vercel.",
+    ],
+  },
+};
+
 const en: ResumeData = {
   name: shared.name,
   role: "Full-Stack Software Engineer • React • Next.js • Node.js • WordPress",
@@ -61,7 +130,6 @@ const en: ResumeData = {
     { label: "LinkedIn", value: shared.linkedin, href: `https://${shared.linkedin}` },
     { label: "Website", value: shared.website, href: `https://${shared.website}` },
     { label: "GitHub", value: shared.github, href: `https://${shared.github}` },
-    { label: "Residence status", value: "Chancenkarte (Opportunity Card), available immediately" },
   ],
 
   profile: [
@@ -98,23 +166,10 @@ const en: ResumeData = {
         "Developed interactive, high-fidelity user interfaces with GSAP and Framer Motion for premium landing pages and SaaS platforms.",
         "Integrated REST/GraphQL APIs and managed global application state with React Query and Zustand.",
         "Set up Git-based CI/CD deployments on Vercel with a focus on performance and Core Web Vitals.",
+        "Built custom WooCommerce stores with hand-coded themes and plugins: AJAX product filters, a quotation system and WhatsApp ordering.",
       ],
     },
-    {
-      date: "03/2023 – 09/2025",
-      title: "WordPress Developer",
-      company: "Klev",
-      location: "Dbayeh, Lebanon",
-      subtitle: "Custom WordPress development, client delivery, and e-commerce implementation.",
-      stack: "Tech stack: WordPress, PHP, JavaScript, WooCommerce, ACF, Elementor, REST APIs, Shopify",
-      bullets: [
-        "Delivered 80+ WordPress websites end-to-end, from local setup to custom themes and reusable PHP components.",
-        "Built custom plugins and widgets in PHP and JavaScript to support specific business logic.",
-        "Worked directly with international clients to translate complex requirements into technical solutions.",
-        "Improved website performance and SEO, with measurable gains in Core Web Vitals and load times.",
-        "Refactored legacy codebases to improve maintainability and applied modern security best practices.",
-      ],
-    },
+    enKlev.fullstack,
   ],
 
   projects: [],
@@ -138,7 +193,7 @@ const en: ResumeData = {
     { title: "Engineering (Academic)", items: "Cisco networking, OpenCV, machine learning, CNN model evaluation, Python" },
   ],
 
-  languages: ["Arabic (native)", "English (C1)", "French (B1)", "German (B1, intensive B2 course until 12/2026)"],
+  languages: ["Arabic (native)", "English (C1)", "French (B1)", "German (B2)"],
 
   labels: {
     profile: "Professional Profile",
@@ -163,7 +218,6 @@ const de: ResumeData = {
     { label: "LinkedIn", value: shared.linkedin, href: `https://${shared.linkedin}` },
     { label: "Website", value: shared.website, href: `https://${shared.website}` },
     { label: "GitHub", value: shared.github, href: `https://${shared.github}` },
-    { label: "Aufenthaltstitel", value: "Chancenkarte (§ 20a AufenthG), sofort verfügbar" },
   ],
 
   profile: [
@@ -200,23 +254,10 @@ const de: ResumeData = {
         "Konzeption und Entwicklung moderner Benutzeroberflächen mit GSAP und Framer Motion für hochwertige Landingpages und SaaS-Plattformen.",
         "Integration von REST- und GraphQL-APIs sowie Verwaltung globaler Anwendungszustände mit React Query und Zustand.",
         "Aufbau Git-basierter CI/CD-Deployments auf Vercel mit Fokus auf Performance und Core Web Vitals.",
+        "Entwicklung individueller WooCommerce-Shops mit eigenen Themes und Plugins: AJAX-Produktfilter, Angebotssystem und Bestellung per WhatsApp.",
       ],
     },
-    {
-      date: "03/2023 – 09/2025",
-      title: "WordPress-Entwickler",
-      company: "Klev",
-      location: "Dbayeh, Libanon",
-      subtitle: "Entwicklung individueller WordPress-Lösungen sowie Umsetzung von E-Commerce-Projekten.",
-      stack: "Technologien: WordPress, PHP, JavaScript, WooCommerce, ACF, Elementor, REST APIs, Shopify",
-      bullets: [
-        "Umsetzung von über 80 WordPress-Websites – von der lokalen Entwicklungsumgebung bis zum produktiven Einsatz.",
-        "Entwicklung individueller Plugins und Widgets mit PHP und JavaScript für spezifische Unternehmensanforderungen.",
-        "Enge Zusammenarbeit mit internationalen Kunden zur Umsetzung komplexer Geschäftsanforderungen.",
-        "Optimierung von Performance und SEO mit messbaren Verbesserungen der Core Web Vitals und Ladezeiten.",
-        "Modernisierung bestehender Codebasen sowie Umsetzung aktueller Sicherheitsstandards und Best Practices.",
-      ],
-    },
+    deKlev.fullstack,
   ],
 
   projects: [],
@@ -240,7 +281,7 @@ const de: ResumeData = {
     { title: "Ingenieurwesen (Studium)", items: "Cisco Networking, OpenCV, Machine Learning, CNN-Modellbewertung, Python" },
   ],
 
-  languages: ["Arabisch (Muttersprache)", "Englisch (C1)", "Französisch (B1)", "Deutsch (B1, B2-Intensivkurs bis 12/2026)"],
+  languages: ["Arabisch (Muttersprache)", "Englisch (C1)", "Französisch (B1)", "Deutsch (B2)"],
 
   labels: {
     profile: "Berufliches Profil",
@@ -253,4 +294,63 @@ const de: ResumeData = {
   },
 };
 
-export const RESUME: Record<ResumeLang, ResumeData> = { en, de };
+// WordPress CV: same jobs and facts, with WordPress/WooCommerce first.
+const [enAjn, enFreelance] = en.workHistory;
+const [deAjn, deFreelance] = de.workHistory;
+
+const enWordpress: ResumeData = {
+  ...en,
+  role: "WordPress & WooCommerce Developer • PHP • Custom Plugins • React",
+  profile: [
+    "WordPress and WooCommerce developer with 80+ delivered websites, from custom themes and plugins to e-commerce stores with thousands of products.",
+    "Writes custom themes and plugins in PHP and JavaScript, including quotation systems, AJAX product filters and WhatsApp ordering for WooCommerce.",
+    "Full-stack background (Laravel, React, Next.js) for custom integrations and APIs, plus performance optimization and technical SEO.",
+  ],
+  workHistory: [
+    enAjn,
+    {
+      ...enFreelance,
+      subtitle: "Custom WooCommerce stores and web applications for clients.",
+      stack: "Tech stack: WordPress, WooCommerce, PHP, JavaScript, WP-CLI, Next.js, React, TypeScript, Vercel, Git",
+      bullets: [enFreelance.bullets[4], ...enFreelance.bullets.slice(0, 4)],
+    },
+    enKlev.wordpress,
+  ],
+  technicalSkills: [
+    { title: "WordPress & E-commerce", items: "WordPress, WooCommerce, custom themes & child themes, custom plugins, ACF, Elementor, WP-CLI, Shopify" },
+    ...en.technicalSkills,
+  ],
+};
+
+const deWordpress: ResumeData = {
+  ...de,
+  role: "WordPress- & WooCommerce-Entwickler • PHP • Plugins • React",
+  profile: [
+    "WordPress- und WooCommerce-Entwickler mit über 80 umgesetzten Websites – von individuellen Themes und Plugins bis zu Onlineshops mit Tausenden von Produkten.",
+    "Entwicklung eigener Themes und Plugins in PHP und JavaScript, u. a. Angebotssysteme, AJAX-Produktfilter und Bestellung per WhatsApp für WooCommerce.",
+    "Full-Stack-Hintergrund (Laravel, React, Next.js) für individuelle Integrationen und APIs sowie Performance-Optimierung und technisches SEO.",
+  ],
+  workHistory: [
+    deAjn,
+    {
+      ...deFreelance,
+      subtitle: "Individuelle WooCommerce-Shops und Webanwendungen für Kunden.",
+      stack: "Technologien: WordPress, WooCommerce, PHP, JavaScript, WP-CLI, Next.js, React, TypeScript, Vercel, Git",
+      bullets: [deFreelance.bullets[4], ...deFreelance.bullets.slice(0, 4)],
+    },
+    deKlev.wordpress,
+  ],
+  technicalSkills: [
+    { title: "WordPress & E-Commerce", items: "WordPress, WooCommerce, individuelle Themes & Child-Themes, eigene Plugins, ACF, Elementor, WP-CLI, Shopify" },
+    ...de.technicalSkills,
+  ],
+};
+
+export const RESUME: Record<ResumeVariant, Record<ResumeLang, ResumeData>> = {
+  fullstack: { en, de },
+  wordpress: { en: enWordpress, de: deWordpress },
+};
+
+export function parseResumeVariant(value: string | null | undefined): ResumeVariant {
+  return value === "wordpress" ? "wordpress" : "fullstack";
+}
